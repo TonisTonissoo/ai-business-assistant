@@ -1,17 +1,18 @@
 import requests
-url = "http://localhost:11434/api/chat"
-model = "gemma3:1b"
+URL = "http://localhost:11434/api/chat"
+MODEL = "gemma3:1b"
+AGENT = "assistant"
 
 
-def send_and_receive(current_model = model, messages = None, is_exit=False):
+def send_and_receive(current_model = MODEL, messages = None, is_exit=False):
     if is_exit:
         payload = {"model": current_model, "keep_alive": 0}
-        requests.post(url, json=payload)
+        requests.post(URL, json=payload)
         return -1
     else:
         payload = {"model": current_model, "messages": messages, "keep_alive": -1}
         payload["stream"] = False
-        resp = requests.post(url, json=payload)
+        resp = requests.post(URL, json=payload)
         answer = resp.json()["message"]["content"]
         return answer
 
@@ -21,7 +22,7 @@ def update_messages(prompt, chat, who = "user"):
 
 def main():
     mem = []
-    agent = "assistant"
+    
     while True:
         prompt = input("Enter your input: ")
         if prompt.lower() == "exit":
@@ -31,7 +32,7 @@ def main():
             update_messages(prompt, mem)
             answer = send_and_receive(messages=mem)
             print(answer)
-            update_messages(answer, mem, who=agent)
+            update_messages(answer, mem, who=AGENT)
 
 if __name__ == "__main__":
     main()
