@@ -1,6 +1,6 @@
 import requests
 URL = "http://localhost:11434/api/chat"
-MODEL = "gemma3:1b"
+MODEL = "qwen3:8b"
 AGENT = "assistant"
 
 
